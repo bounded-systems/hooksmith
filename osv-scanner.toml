@@ -1,0 +1,12 @@
+# Accepted findings: ci-workflows REMEDIATION.md rung 4. Only for advisories with no fixed version.
+# ignoreUntil is mandatory: past it the finding returns and osv-scan fails again.
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0543"
+ignoreUntil = 2027-01-15
+reason = "chrono 0.4.45: no fixed version is published as of 2026-12-03. Pulled in by validate-object-names-contract, worktree-runner and xtask (cargo tree --workspace -i chrono; xtask is reached from hooksmith and git-agreement). Tracked in hooksmith#158; revisit when chrono publishes a fix."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0449"
+ignoreUntil = 2027-01-15
+reason = "unsafe-libyaml 0.2.11: no fixed version is published as of 2026-12-03 (the crate is unmaintained). Pulled in only through serde_yaml 0.9.34 (cargo tree --workspace -i unsafe-libyaml), used by cli-core, hooksmith, validate-object-names-contract, worktree-runner and xtask. Tracked in hooksmith#158; revisit when serde_yaml is replaced or a fix is published."
