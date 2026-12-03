@@ -76,13 +76,23 @@ async fn main() -> Result<()> {
 
             // Invoke the pure policy engine (native host build for now;
             // WASM via wasmtime once the component is compiled for wasm32-wasip2).
-            let result = hook_engine::evaluate_impl_raw(
-                &hook,
-                &args,
-                stdin_content.as_deref(),
-                &env_vars,
-                &repo_root,
-            );
+            // pre-push also scans the pushed commits for secrets (host-side: it spawns gitleaks).
+            let result = if hook == "pre-push" {
+                git_hooks::secret_scan::evaluate_pre_push(
+                    &args,
+                    stdin_content.as_deref(),
+                    &env_vars,
+                    &repo_root,
+                )
+            } else {
+                hook_engine::evaluate_impl_raw(
+                    &hook,
+                    &args,
+                    stdin_content.as_deref(),
+                    &env_vars,
+                    &repo_root,
+                )
+            };
 
             // Print findings
             for f in &result.findings {
