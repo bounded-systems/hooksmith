@@ -90,3 +90,6 @@ path = "src/bin/fsmonitor-watchman.rs"
 [[bin]]
 name = "post-index-change"
 path = "src/bin/post-index-change.rs"
+
+[dev-dependencies]
+tempfile = "3.0"

@@ -50,7 +50,39 @@ env, repo root) and hands it to `hook_engine`, which is pure — no I/O, no `git
 |------|--------|------------------|
 | `pre-commit` | object naming | Top-level tree entries follow the bounded-systems naming convention (kebab-case, known names) |
 | `pre-push` | push safety | Refuses deleting a protected branch; warns when pushing to one |
+| `pre-push` | secret scan | Runs the pinned gitleaks (v8.30.1, same as the ci-workflows `code-scan` lane) over only the commits being pushed; fails closed |
 | `commit-msg` | conventional-commits | **Stubbed** — emits an `info` finding; format enforcement not yet wired |
+
+### Pre-push secret scan
+
+`hooksmith evaluate --hook pre-push` (and the `pre-push` hook binary) run
+`gitleaks git --redact --log-opts=<range>` over the commits a push introduces:
+`<remote sha>..<local sha>` for an update, and `<local sha> --not --remotes=<remote>`
+for a new branch. It uses the repo's `.gitleaks.toml` when present, exactly like the
+PR-time `code-scan` lane, so a push and a PR give the same answer.
+
+- **Fails closed.** gitleaks missing, a version other than `8.30.1`, an unresolvable
+  range, a non-0/2 exit, or an `ERR`/`FTL` line on stderr all block the push.
+  (gitleaks 8.30.1 exits 0 when its `git log` fails, so stderr is checked too.)
+  Set `HOOKSMITH_GITLEAKS_BIN` if gitleaks is not on `PATH`.
+- **False positives:** commit the finding's `Fingerprint` to the repo's
+  `.gitleaksignore`. The exception is then a reviewable change in the PR. There is
+  no environment-variable skip.
+- **Install:** point git at a shim that runs the engine, once per machine, so every
+  repo and every agent worktree gets it:
+
+  ```sh
+  mkdir -p ~/.config/git/hooks
+  printf '#!/bin/sh\nexec hooksmith evaluate --hook pre-push "$@"\n' > ~/.config/git/hooks/pre-push
+  chmod +x ~/.config/git/hooks/pre-push
+  git config --global core.hooksPath ~/.config/git/hooks
+  ```
+
+  `core.hooksPath` replaces a repo's own `.git/hooks`; chain to it from the shim if a
+  repo relies on its own pre-push hook.
+- **Not covered:** `git push --no-verify`, pushes from the GitHub web UI or from
+  GitHub Actions, and machines without the hook. The PR-time `code-scan` lane is the
+  backstop for those.
 
 ## WASM components
 

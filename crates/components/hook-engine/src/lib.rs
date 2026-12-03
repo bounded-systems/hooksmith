@@ -89,6 +89,13 @@ pub fn evaluate_impl_raw(
         _ => {}
     }
 
+    finalize(hook_name, findings)
+}
+
+/// Turn a finding list into a verdict: any `Error` finding blocks. Public so a
+/// host that adds I/O-backed policies (e.g. the pre-push secret scan) can merge
+/// its findings with the engine's and get the same verdict and summary.
+pub fn finalize(hook_name: &str, findings: Vec<PolicyFinding>) -> EvalResult {
     let errors = findings
         .iter()
         .filter(|f| f.level == FindingLevel::Error)
