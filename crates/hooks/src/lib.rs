@@ -1,4 +1,5 @@
 pub mod schema;
+pub mod secret_scan;
 pub mod test_framework;
 
 use anyhow::Result;

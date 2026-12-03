@@ -1,4 +1,4 @@
-// pre-push hook — delegates to the hook-engine policy evaluator.
+// pre-push hook — hook-engine policies plus the gitleaks secret scan of the pushed commits.
 //
 // git passes the remote name and URL as $1 and $2.
 // stdin contains ref-lines: <local-ref> <local-sha> <remote-ref> <remote-sha>
@@ -26,7 +26,7 @@ fn main() -> Result<()> {
         .or_else(|_| std::env::var("PWD"))
         .unwrap_or_else(|_| ".".to_string());
 
-    let result = hook_engine::evaluate_impl_raw("pre-push", &args, stdin, &env_vars, &repo_root);
+    let result = git_hooks::secret_scan::evaluate_pre_push(&args, stdin, &env_vars, &repo_root);
     print_findings(&result);
 
     process::exit(result.exit_code as i32);
