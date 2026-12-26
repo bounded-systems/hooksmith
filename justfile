@@ -178,9 +178,9 @@ nix-quality-pipeline:
     nix build .#test-suite .#lint-checks .#docs .#security-audit .#license-check
     @echo "✅ All quality checks passed!"
 
-# CI-preflight: do what CI will do
+# CI-preflight: do what CI will do (the test-command in .github/workflows/standard.yml)
 ci:
-    nix flake check
+    cargo fmt --all --check && cargo check --workspace && cargo test --workspace
 
 # CI-full: comprehensive CI checks
 ci-full:
