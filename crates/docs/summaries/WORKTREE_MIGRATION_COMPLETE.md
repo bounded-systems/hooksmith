@@ -37,7 +37,7 @@ The worktree migration to the `.wt` directory has been completed successfully. A
 - `.wt/test-migration` - Successfully created and tested (then cleaned up)
 
 ### ⚠️ External Worktree (Manual Migration Required)
-- `/Users/bobby/dev/repos/feat-shell-migration-v2` - External worktree (branch: `feat-shell-migration-v3`)
+- `/Users/user/dev/repos/feat-shell-migration-v2` - External worktree (branch: `feat-shell-migration-v3`)
   - Placeholder created in `.wt/feat-shell-migration-v3/`
   - Manual migration instructions provided
 
@@ -73,7 +73,7 @@ git worktree add .wt/test-migration test-wt-migration
 ### 1. Manual Migration of External Worktree
 ```bash
 # Remove external worktree
-cd /Users/bobby/dev/repos/feat-shell-migration-v2
+cd /Users/user/dev/repos/feat-shell-migration-v2
 git worktree remove .
 
 # Create new worktree in .wt directory

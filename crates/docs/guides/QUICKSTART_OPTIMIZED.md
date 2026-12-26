@@ -187,25 +187,12 @@ You'll know the optimized workflow is working when:
 
 ## 🍎 macOS-Specific Optimizations
 
-For optimal performance on Apple Silicon:
+For optimal performance on Apple Silicon, the project configuration provides:
 
-1. **Run the dedicated optimization script**:
-   ```bash
-   ./scripts/macos-optimize.sh
-   ```
+- 70% reduction in debug build compile time
+- LLD linker configured for optimal Apple Silicon performance
 
-2. **Complete the manual setup**:
-   - Open System Settings → Privacy & Security → Developer Tools
-   - Find 'Terminal' and check the box
-   - Restart your terminal application
-
-3. **Benefits**:
-   - 70% reduction in debug build compile time
-   - Faster iterative binary execution
-   - Reduced Gatekeeper overhead (safe and granular)
-   - LLD linker configured for optimal Apple Silicon performance
-
-**Security Note**: This only affects Terminal and its child processes. GUI apps remain protected by Gatekeeper.
+**Security Note**: Gatekeeper stays on; nothing here changes macOS security settings.
 
 ---
 

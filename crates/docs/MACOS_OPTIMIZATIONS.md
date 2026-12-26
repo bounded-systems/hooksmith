@@ -50,25 +50,6 @@ split-debuginfo = "unpacked"
 - Avoids containerized debug info overhead
 - Faster iterative development
 
-### 3. **System-Level Optimizations**
-
-**Enable Developer Mode** (Safe and Granular):
-```bash
-spctl developer-mode enable-terminal
-```
-
-**Add Terminal to Developer Tools**:
-1. Go to **System Settings → Privacy & Security → Developer Tools**
-2. Find 'Terminal' in the list and check the box
-3. Restart your terminal application
-4. This enables faster execution of development tools without global Gatekeeper changes
-
-**Security Benefits**:
-- ✅ Only affects Terminal and its child processes
-- ✅ GUI apps launched from Finder remain protected
-- ✅ System-wide Gatekeeper protection stays active
-- ✅ Can be completely reverted with `spctl developer-mode disable-terminal`
-
 ## ❌ What to Avoid
 
 ### **ZLD Linker (Deprecated)**
@@ -90,8 +71,6 @@ spctl developer-mode enable-terminal
 - **Faster iterative builds** with split-debuginfo optimization
 
 ### **Development Experience**
-- **Reduced Gatekeeper overhead** with developer mode
-- **Faster binary execution** for local development
 - **Better IDE integration** with optimized toolchain
 
 ## 🔧 Implementation in Hooksmith
@@ -102,34 +81,12 @@ The Hooksmith project automatically configures these optimizations:
 
 1. **LLD Linker**: Configured in `.cargo/config.toml`
 2. **Profile Optimizations**: Set in `Cargo.toml`
-3. **Setup Script**: `./scripts/setup-default.sh` enables developer mode
 
-### **Automatic Setup**
+### **Manual Check**
 
-Use the dedicated macOS optimization script:
-
-```bash
-./scripts/macos-optimize.sh
-```
-
-This script provides:
-- ✅ Safety checks and validation
-- ✅ Comprehensive security information
-- ✅ Step-by-step setup guidance
-- ✅ Performance monitoring instructions
-
-### **Manual Setup**
-
-If you need to configure manually:
+To verify the configuration:
 
 ```bash
-# 1. Enable developer mode (safe and granular)
-spctl developer-mode enable-terminal
-
-# 2. Add terminal to Developer Tools
-# (System Settings → Privacy & Security → Developer Tools)
-
-# 3. Verify configuration
 cargo build --verbose
 # Should show: "Running `rustc ... -C link-arg=-fuse-ld=lld ...`"
 ```
@@ -185,7 +142,6 @@ You'll know the optimizations are working when:
 - ✅ **Debug builds are 70% faster**
 - ✅ **No Xcode compatibility issues**
 - ✅ **LLD linker is being used** (visible in verbose output)
-- ✅ **Developer mode is enabled** (faster binary execution)
 
 ## 📚 References
 
@@ -202,15 +158,6 @@ which lld
 
 # Verify configuration
 cargo build --verbose 2>&1 | grep "link-arg"
-```
-
-### **Developer Mode Issues**
-```bash
-# Check developer mode status
-spctl --status
-
-# Re-enable if needed
-sudo spctl developer-mode enable-terminal
 ```
 
 ### **Performance Issues**
