@@ -163,12 +163,6 @@ cargo xtask optimize --benchmark
 # Show macOS status
 cargo xtask macos-optimize --status
 
-# Enable developer mode
-cargo xtask macos-optimize --developer-mode
-
-# Configure Gatekeeper
-cargo xtask macos-optimize --gatekeeper
-
 # Install macOS tools
 cargo xtask macos-optimize --install-tools
 ```

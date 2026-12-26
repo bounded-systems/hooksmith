@@ -63,26 +63,11 @@ pub async fn run_optimize(
 }
 
 /// Run macOS-specific optimizations
-pub async fn run_macos_optimize(
-    developer_mode: bool,
-    gatekeeper: bool,
-    install_tools: bool,
-    status: bool,
-) -> Result<()> {
+pub async fn run_macos_optimize(install_tools: bool, status: bool) -> Result<()> {
     println!("🍎 Starting macOS optimization...");
 
     if status {
         show_macos_status().await?;
-    }
-
-    if developer_mode {
-        println!("👨‍💻 Enabling developer mode...");
-        enable_developer_mode().await?;
-    }
-
-    if gatekeeper {
-        println!("🚪 Configuring Gatekeeper...");
-        configure_gatekeeper().await?;
     }
 
     if install_tools {
@@ -231,37 +216,8 @@ async fn run_benchmarks() -> Result<()> {
 async fn show_macos_status() -> Result<()> {
     println!("🍎 macOS Status:");
     println!("  - macOS version: {}", get_macos_version()?);
-    println!("  - Developer mode: {}", check_developer_mode()?);
+    println!("  - Gatekeeper: {}", gatekeeper_on_off()?);
     println!("  - Gatekeeper status: {}", get_gatekeeper_status()?);
-    Ok(())
-}
-
-async fn enable_developer_mode() -> Result<()> {
-    let status = Command::new("sudo")
-        .arg("spctl")
-        .arg("--master-disable")
-        .status()
-        .context("Failed to disable Gatekeeper")?;
-
-    if status.success() {
-        println!("✅ Developer mode enabled");
-    }
-
-    Ok(())
-}
-
-async fn configure_gatekeeper() -> Result<()> {
-    let status = Command::new("sudo")
-        .arg("spctl")
-        .arg("--add")
-        .arg("/Applications")
-        .status()
-        .context("Failed to configure Gatekeeper")?;
-
-    if status.success() {
-        println!("✅ Gatekeeper configured");
-    }
-
     Ok(())
 }
 
@@ -344,15 +300,18 @@ async fn calculate_security_score() -> Result<()> {
     let mut score = 100;
     let mut issues = Vec::new();
 
-    // Check various security aspects
-    if !check_developer_mode()? {
-        score -= 20;
-        issues.push("Developer mode disabled");
-    }
-
-    if !check_gatekeeper_enabled()? {
-        score -= 15;
-        issues.push("Gatekeeper disabled");
+    // Check various security aspects. Gatekeeper on never costs points;
+    // an unreadable state costs the same as off.
+    match get_gatekeeper_status()?.as_str() {
+        "enabled" => {}
+        "disabled" => {
+            score -= 15;
+            issues.push("Gatekeeper disabled");
+        }
+        _ => {
+            score -= 15;
+            issues.push("Gatekeeper state could not be read");
+        }
     }
 
     println!("🔒 Security Score: {}/100", score);
@@ -410,14 +369,12 @@ fn get_macos_version() -> Result<String> {
     Ok(String::from_utf8_lossy(&output.stdout).trim().to_string())
 }
 
-fn check_developer_mode() -> Result<bool> {
-    let output = Command::new("spctl")
-        .arg("--status")
-        .output()
-        .context("Failed to check developer mode")?;
-
-    let status = String::from_utf8_lossy(&output.stdout);
-    Ok(status.contains("disabled"))
+fn gatekeeper_on_off() -> Result<&'static str> {
+    Ok(match get_gatekeeper_status()?.as_str() {
+        "enabled" => "on",
+        "disabled" => "off",
+        _ => "unknown",
+    })
 }
 
 fn get_gatekeeper_status() -> Result<String> {
@@ -429,12 +386,9 @@ fn get_gatekeeper_status() -> Result<String> {
     let status = String::from_utf8_lossy(&output.stdout);
     if status.contains("disabled") {
         Ok("disabled".to_string())
-    } else {
+    } else if status.contains("enabled") {
         Ok("enabled".to_string())
+    } else {
+        Ok("unknown".to_string())
     }
-}
-
-fn check_gatekeeper_enabled() -> Result<bool> {
-    let status = get_gatekeeper_status()?;
-    Ok(status == "enabled")
 }

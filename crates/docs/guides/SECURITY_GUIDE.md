@@ -17,20 +17,18 @@ This guide ensures that all development activities maintain the highest security
 - ✅ **Gatekeeper**: `assessments enabled` - System-wide protection active
 - ✅ **System Integrity Protection (SIP)**: `enabled` - Core system files protected
 - ✅ **User Permissions**: Standard development user (not root)
-- ✅ **Developer Mode**: Granular Terminal-only scope (when enabled)
 
 ## 🔒 **Security Model Overview**
 
 ### **What We've Implemented (Safe)**
-1. **Granular Permissions** - Only affects Terminal and child processes
-2. **System Protection Maintained** - Gatekeeper and SIP remain active
-3. **Reversible Changes** - All optimizations can be disabled
-4. **Development-Only Scope** - Not recommended for production systems
+1. **System Protection Maintained** - Gatekeeper and SIP remain active
+2. **Reversible Changes** - All optimizations can be disabled
+3. **Development-Only Scope** - Not recommended for production systems
 
 ### **What We've Avoided (Unsafe)**
 1. ❌ **Global Gatekeeper Disabling** - Never implemented
 2. ❌ **Root-Level Changes** - All changes at user level
-3. ❌ **System-Wide Modifications** - Only Terminal-specific optimizations
+3. ❌ **System-Wide Modifications** - No changes to macOS security settings
 4. ❌ **Permanent Changes** - Everything is reversible
 
 ## 🚨 **Security Best Practices**
@@ -41,13 +39,13 @@ This guide ensures that all development activities maintain the highest security
 - **Use dedicated development machines** - Separate from production systems
 - **Regular security updates** - Keep macOS and tools updated
 - **Audit terminal usage** - Monitor what's running in your terminal
-- **Disable when not developing** - Turn off developer mode when not needed
+- **Keep Gatekeeper on** - Do not exempt Terminal or other apps from it
 - **Use trusted sources** - Only install tools from verified sources
 
 #### **❌ Avoid These Practices**
 - **Enabling on shared systems** - Never on production or multi-user machines
 - **Running untrusted scripts** - Always verify code before execution
-- **Leaving developer mode enabled** - Disable when not actively developing
+- **Exempting apps from Gatekeeper** - Leave developer mode off
 - **Using root privileges** - Avoid sudo for development tasks
 
 ### **Tool Installation Safety**
@@ -80,13 +78,7 @@ This guide ensures that all development activities maintain the highest security
    ./scripts/setup-default.sh
    ```
 
-3. **Granular Permission Setup**
-   ```bash
-   # Terminal-only developer mode
-   ./scripts/macos-optimize.sh
-   ```
-
-4. **Post-Setup Verification**
+3. **Post-Setup Verification**
    ```bash
    # Verify security is maintained
    ./scripts/security-check.sh
@@ -116,13 +108,6 @@ cargo install --list
 # Check for security updates
 brew update
 rustup update
-```
-
-#### **Monthly Checks**
-```bash
-# Review developer mode usage
-# Consider disabling if not actively developing
-spctl developer-mode disable-terminal
 ```
 
 ### **Security Incident Response**
@@ -178,16 +163,8 @@ echo "3. User Permissions:"
 echo "   User: $(whoami)"
 echo "   Groups: $(groups | tr ' ' '\n' | head -5 | tr '\n' ' ')"
 
-# Check developer mode
-echo "4. Developer Mode:"
-if spctl developer-mode enable-terminal 2>&1 | grep -q "already"; then
-    echo "   ✅ Configured (Terminal-only scope)"
-else
-    echo "   ⚠️ Not configured"
-fi
-
 # Check for root installations
-echo "5. Root Installations:"
+echo "4. Root Installations:"
 if sudo -n true 2>/dev/null; then
     echo "   ⚠️ Sudo access available"
 else
@@ -234,10 +211,8 @@ echo "✅ Security check complete"
 - [ ] Only run trusted code and scripts
 - [ ] Monitor terminal activity
 - [ ] Keep tools updated
-- [ ] Disable developer mode when not needed
 
 ### **After Development**
-- [ ] Disable developer mode if not needed
 - [ ] Review any changes made
 - [ ] Update security documentation
 - [ ] Report any security concerns
@@ -262,7 +237,7 @@ echo "✅ Security check complete"
 
 ### **Our Security Commitments**
 1. **Never compromise system security** - All changes are reversible and safe
-2. **Granular permissions only** - No system-wide modifications
+2. **No changes to macOS protections** - Gatekeeper and SIP stay on
 3. **Development-only scope** - Not for production or shared systems
 4. **Clear documentation** - Transparent about all changes and risks
 5. **Regular monitoring** - Continuous security verification

@@ -17,22 +17,20 @@ This document summarizes the security measures implemented in the Hooksmith proj
 - ✅ **Gatekeeper**: `assessments enabled` - System-wide protection active
 - ✅ **System Integrity Protection (SIP)**: `enabled` - Core system files protected
 - ✅ **User Permissions**: Standard development user (not root)
-- ✅ **Developer Mode**: Granular Terminal-only scope (when enabled)
 
 ## 🔒 **Security Model Implemented**
 
 ### **What We've Done (Safe)**
-1. **Granular Permissions Only** - Only affects Terminal and child processes
-2. **System Protection Maintained** - Gatekeeper and SIP remain active
-3. **Reversible Changes** - All optimizations can be disabled
-4. **Development-Only Scope** - Not recommended for production systems
-5. **User-Level Installations** - No root-level changes
-6. **Trusted Sources Only** - Homebrew, Rustup, Cargo
+1. **System Protection Maintained** - Gatekeeper and SIP remain active
+2. **Reversible Changes** - All optimizations can be disabled
+3. **Development-Only Scope** - Not recommended for production systems
+4. **User-Level Installations** - No root-level changes
+5. **Trusted Sources Only** - Homebrew, Rustup, Cargo
 
 ### **What We've Avoided (Unsafe)**
 1. ❌ **Global Gatekeeper Disabling** - Never implemented
 2. ❌ **Root-Level Changes** - All changes at user level
-3. ❌ **System-Wide Modifications** - Only Terminal-specific optimizations
+3. ❌ **System-Wide Modifications** - No changes to macOS security settings
 4. ❌ **Permanent Changes** - Everything is reversible
 5. ❌ **Unverified Sources** - Only official toolchains and package managers
 
@@ -62,17 +60,6 @@ This document summarizes the security measures implemented in the Hooksmith proj
 - ✅ Trusted source validation
 - ✅ Post-setup security verification
 
-### **3. macOS-Specific Safety**
-```bash
-# Safe macOS optimizations
-./scripts/macos-optimize.sh
-```
-**Security Features**:
-- ✅ Granular developer mode (Terminal-only)
-- ✅ System protection maintained
-- ✅ Clear security warnings
-- ✅ Reversible configuration
-
 ## 📊 **Security Verification Results**
 
 ### **Latest Security Check: 100% Secure**
@@ -82,7 +69,7 @@ This document summarizes the security measures implemented in the Hooksmith proj
 
 ✅ Gatekeeper is enabled (system-wide protection active)
 ✅ SIP is enabled (core system files protected)
-✅ Running as user 'bobby' (not root - safe)
+✅ Running as user 'user' (not root - safe)
 ✅ Developer mode not configured (default safe state)
 ✅ No sudo access (safe for development)
 ✅ Homebrew available (trusted package manager)
@@ -153,10 +140,8 @@ Your development environment is well-secured.
 - [x] Only run trusted code and scripts
 - [x] Monitor terminal activity
 - [x] Keep tools updated
-- [x] Disable developer mode when not needed
 
 ### **After Development**
-- [x] Disable developer mode if not needed
 - [x] Review any changes made
 - [x] Update security documentation
 - [x] Report any security concerns
@@ -177,7 +162,7 @@ Your development environment is well-secured.
 
 ### **Our Security Promise**
 1. **Never compromise system security** - All changes are reversible and safe
-2. **Granular permissions only** - No system-wide modifications
+2. **No changes to macOS protections** - Gatekeeper and SIP stay on
 3. **Development-only scope** - Not for production or shared systems
 4. **Clear documentation** - Transparent about all changes and risks
 5. **Regular monitoring** - Continuous security verification
@@ -196,7 +181,6 @@ The Hooksmith project implements a **security-first approach** with:
 ### **✅ Verified Security Measures**
 - **System Protection**: Gatekeeper and SIP remain active
 - **User Safety**: No root-level changes or system modifications
-- **Granular Permissions**: Terminal-only scope for optimizations
 - **Reversible Changes**: All optimizations can be disabled
 - **Trusted Sources**: Only official toolchains and package managers
 

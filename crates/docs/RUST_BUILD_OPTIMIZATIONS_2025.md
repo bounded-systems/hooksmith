@@ -123,18 +123,8 @@ rustflags = ["-C", "link-arg=-fuse-ld=mold"]
 split-debuginfo = "unpacked"
 ```
 
-**System Setup**:
-```bash
-# Enable developer mode for faster binary execution
-sudo spctl developer-mode enable-terminal
-
-# Add terminal to System Settings → Privacy → Developer Tools
-```
-
 **Benefits**:
 - 70% reduction in debug build compile time
-- Faster iterative binary execution
-- Reduced Gatekeeper overhead
 
 ### 5. Parallel Compilation Frontend (Nightly)
 
