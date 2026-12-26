@@ -215,9 +215,9 @@ fn run_push_safety_policy(stdin: Option<&str>, findings: &mut Vec<PolicyFinding>
             });
         } else if !is_new && !is_delete && protected.contains(&remote_ref) {
             // Force-push detection would require checking non-fast-forward,
-            // which needs git history. Mark as info for now.
+            // which needs git history. Warn (does not block) for now.
             findings.push(PolicyFinding {
-                level: FindingLevel::Info,
+                level: FindingLevel::Warn,
                 rule: "pre-push/protected-branch-push".to_string(),
                 message: format!("pushing to protected branch {}", remote_ref),
                 suggestion: Some("Ensure this is a fast-forward push".to_string()),
@@ -351,5 +351,15 @@ mod tests {
         let stdin = "refs/heads/feature abc123 refs/heads/feature 0000000000000000000000000000000000000000\n";
         let r = evaluate_impl_raw("pre-push", &[], Some(stdin), &[], "/repo");
         assert!(r.allow);
+    }
+
+    #[test]
+    fn pre_push_warns_on_protected_branch_update() {
+        let stdin = "refs/heads/main abc123 refs/heads/main def456\n";
+        let r = evaluate_impl_raw("pre-push", &[], Some(stdin), &[], "/repo");
+        assert!(r.allow, "a warning must not block the push");
+        let f = r.findings.first().expect("one finding");
+        assert_eq!(f.level, FindingLevel::Warn);
+        assert_eq!(f.rule, "pre-push/protected-branch-push");
     }
 }
