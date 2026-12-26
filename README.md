@@ -161,7 +161,7 @@ Most subcommands accept `--format table|json|md`.
 
 ## Install & build
 
-- **Rust**: 1.88.0 (pinned in `rust-toolchain.toml`).
+- **Rust**: 1.91.0 (pinned in `rust-toolchain.toml`).
 - **Nix** (recommended): hermetic builds + caching.
 
 ```bash
