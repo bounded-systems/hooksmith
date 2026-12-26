@@ -47,7 +47,7 @@ Created `scripts/migrate-worktrees-to-wt.sh` to:
 
 ### 4. External Worktree Handling
 
-For the external worktree at `/Users/bobby/dev/repos/feat-shell-migration-v2`:
+For the external worktree at `/Users/user/dev/repos/feat-shell-migration-v2`:
 - Created placeholder in `.wt/feat-shell-migration-v3/`
 - Added documentation for manual migration
 - Provided instructions for moving the worktree
@@ -58,7 +58,7 @@ For the external worktree at `/Users/bobby/dev/repos/feat-shell-migration-v2`:
 - ✅ `.wt/ensure-worktree-folder-structure` - Already in correct location
 
 ### External Worktrees
-- ⚠️ `/Users/bobby/dev/repos/feat-shell-migration-v2` - External worktree (branch: `feat-shell-migration-v3`)
+- ⚠️ `/Users/user/dev/repos/feat-shell-migration-v2` - External worktree (branch: `feat-shell-migration-v3`)
   - Placeholder created in `.wt/feat-shell-migration-v3/`
   - Manual migration required
 
@@ -72,7 +72,7 @@ For the external worktree at `/Users/bobby/dev/repos/feat-shell-migration-v2`:
 1. **Manual Migration of External Worktree:**
    ```bash
    # Remove external worktree
-   cd /Users/bobby/dev/repos/feat-shell-migration-v2
+   cd /Users/user/dev/repos/feat-shell-migration-v2
    git worktree remove .
    
    # Create new worktree in .wt directory

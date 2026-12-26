@@ -28,7 +28,7 @@
   📄 Generating: lefthook.yml
   📄 Generating: README.md
 ✅ Generated 2 files
-📋 Registry updated: /Users/bobby/dev/repos/hooksmith/config/generated-files.jsonc
+📋 Registry updated: /Users/user/dev/repos/hooksmith/config/generated-files.jsonc
 ✅ Unified generation completed successfully
 ```
 

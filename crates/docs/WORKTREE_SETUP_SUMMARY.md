@@ -11,43 +11,43 @@ This document summarizes the current state of all worktrees and their readiness 
 All worktrees have been updated to be based on the current `origin/main` and are ready for development:
 
 ```
-📁 Worktree: /Users/bobby/dev/repos/hooksmith
+📁 Worktree: /Users/user/dev/repos/hooksmith
    Branch: main
    State: MERGED
    Status: clean
    Ready for: Development
 
-📁 Worktree: /Users/bobby/dev/repos/hooksmith/worktrees/feature/spin-integration-v2
+📁 Worktree: /Users/user/dev/repos/hooksmith/worktrees/feature/spin-integration-v2
    Branch: feature/spin-integration-v2
    State: MERGED
    Status: clean
    Ready for: Cleanup (already merged)
 
-📁 Worktree: /Users/bobby/dev/repos/hooksmith/worktrees/fix/main-cleanup-20250804-211403
+📁 Worktree: /Users/user/dev/repos/hooksmith/worktrees/fix/main-cleanup-20250804-211403
    Branch: fix/main-cleanup-20250804-211403
    State: MERGED
    Status: clean
    Ready for: Cleanup (already merged)
 
-📁 Worktree: /Users/bobby/dev/repos/hooksmith/worktrees/fix/workspace-dependencies
+📁 Worktree: /Users/user/dev/repos/hooksmith/worktrees/fix/workspace-dependencies
    Branch: fix/workspace-dependencies
    State: MERGED
    Status: clean
    Ready for: Cleanup (already merged)
 
-📁 Worktree: /Users/bobby/dev/repos/hooksmith/worktrees/fix/xtask-cleanup
+📁 Worktree: /Users/user/dev/repos/hooksmith/worktrees/fix/xtask-cleanup
    Branch: fix/xtask-cleanup
    State: MERGED
    Status: clean
    Ready for: Cleanup (already merged)
 
-📁 Worktree: /Users/bobby/dev/repos/hooksmith/worktrees/formalize-milestone-documentation
+📁 Worktree: /Users/user/dev/repos/hooksmith/worktrees/formalize-milestone-documentation
    Branch: formalize-milestone-documentation
    State: MERGED
    Status: clean
    Ready for: PR Creation
 
-📁 Worktree: /Users/bobby/dev/repos/hooksmith/worktrees/milestone-finalization
+📁 Worktree: /Users/user/dev/repos/hooksmith/worktrees/milestone-finalization
    Branch: milestone-finalization
    State: MERGED
    Status: clean
