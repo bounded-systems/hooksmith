@@ -11,43 +11,43 @@
 ### ✅ **All Worktrees Clean and Updated**
 
 ```
-📁 Worktree: /Users/bobby/dev/repos/hooksmith
+📁 Worktree: /Users/user/dev/repos/hooksmith
    Branch: main
    State: MERGED
    Status: clean
    Commits: +4 ahead of origin/main (pushed)
 
-📁 Worktree: /Users/bobby/dev/repos/hooksmith/worktrees/feature/spin-integration-v2
+📁 Worktree: /Users/user/dev/repos/hooksmith/worktrees/feature/spin-integration-v2
    Branch: feature/spin-integration-v2
    State: MERGED
    Status: clean
    Commits: +0 -4 (merged, ready for cleanup)
 
-📁 Worktree: /Users/bobby/dev/repos/hooksmith/worktrees/fix/main-cleanup-20250804-211403
+📁 Worktree: /Users/user/dev/repos/hooksmith/worktrees/fix/main-cleanup-20250804-211403
    Branch: fix/main-cleanup-20250804-211403
    State: MERGED
    Status: clean
    Commits: +0 -1 (merged, ready for cleanup)
 
-📁 Worktree: /Users/bobby/dev/repos/hooksmith/worktrees/fix/workspace-dependencies
+📁 Worktree: /Users/user/dev/repos/hooksmith/worktrees/fix/workspace-dependencies
    Branch: fix/workspace-dependencies
    State: MERGED
    Status: clean
    Commits: +0 -1 (merged, ready for cleanup)
 
-📁 Worktree: /Users/bobby/dev/repos/hooksmith/worktrees/fix/xtask-cleanup
+📁 Worktree: /Users/user/dev/repos/hooksmith/worktrees/fix/xtask-cleanup
    Branch: fix/xtask-cleanup
    State: MERGED
    Status: clean
    Commits: +0 -1 (merged, ready for cleanup)
 
-📁 Worktree: /Users/bobby/dev/repos/hooksmith/worktrees/formalize-milestone-documentation
+📁 Worktree: /Users/user/dev/repos/hooksmith/worktrees/formalize-milestone-documentation
    Branch: formalize-milestone-documentation
    State: MERGED
    Status: clean
    Commits: +0 -2 (ready for PR)
 
-📁 Worktree: /Users/bobby/dev/repos/hooksmith/worktrees/milestone-finalization
+📁 Worktree: /Users/user/dev/repos/hooksmith/worktrees/milestone-finalization
    Branch: milestone-finalization
    State: MERGED
    Status: clean

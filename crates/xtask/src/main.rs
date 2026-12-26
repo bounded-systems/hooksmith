@@ -1658,12 +1658,6 @@ enum Commands {
     },
     /// macOS-specific optimizations
     MacosOptimize {
-        /// Enable developer mode
-        #[arg(long)]
-        developer_mode: bool,
-        /// Configure Gatekeeper
-        #[arg(long)]
-        gatekeeper: bool,
         /// Install development tools
         #[arg(long)]
         install_tools: bool,
@@ -2628,12 +2622,10 @@ async fn main() -> Result<()> {
             run_optimize(install_tools, configure, benchmark, status).await?;
         }
         Commands::MacosOptimize {
-            developer_mode,
-            gatekeeper,
             install_tools,
             status,
         } => {
-            run_macos_optimize(developer_mode, gatekeeper, install_tools, status).await?;
+            run_macos_optimize(install_tools, status).await?;
         }
         Commands::SecurityCheck {
             gatekeeper,
@@ -11196,4 +11188,35 @@ fn validate_single_gitignore_file(gitignore_path: &Path) -> Result<()> {
     }
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_macos_optimize_has_no_developer_mode_flag() {
+        assert!(Cli::try_parse_from(["xtask", "macos-optimize", "--developer-mode"]).is_err());
+        assert!(matches!(
+            Cli::try_parse_from(["xtask", "macos-optimize", "--status"])
+                .unwrap()
+                .command,
+            Commands::MacosOptimize { status: true, .. }
+        ));
+    }
+
+    #[test]
+    fn test_macos_optimize_has_no_gatekeeper_flag() {
+        assert!(Cli::try_parse_from(["xtask", "macos-optimize", "--gatekeeper"]).is_err());
+        // The read-only Gatekeeper status check stays.
+        assert!(matches!(
+            Cli::try_parse_from(["xtask", "security-check", "--gatekeeper"])
+                .unwrap()
+                .command,
+            Commands::SecurityCheck {
+                gatekeeper: true,
+                ..
+            }
+        ));
+    }
 }

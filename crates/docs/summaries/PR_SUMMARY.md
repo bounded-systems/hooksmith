@@ -56,7 +56,7 @@ git wtr  # Remove worktree
 - `.wt/feat-shell-migration-v3` - Successfully created in .wt directory
 
 ### ⚠️ **External Worktree (Manual Migration Required)**
-- `/Users/bobby/dev/repos/feat-shell-migration-v2` - External worktree
+- `/Users/user/dev/repos/feat-shell-migration-v2` - External worktree
   - Placeholder created in `.wt/feat-shell-migration-v3/`
   - Manual migration instructions provided
 
@@ -84,7 +84,7 @@ git wtr  # Remove worktree
 ### 2. **Manual Migration (Optional)**
 ```bash
 # Remove external worktree
-cd /Users/bobby/dev/repos/feat-shell-migration-v2
+cd /Users/user/dev/repos/feat-shell-migration-v2
 git worktree remove .
 
 # Create new worktree in .wt directory

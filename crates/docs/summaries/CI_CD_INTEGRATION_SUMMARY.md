@@ -17,10 +17,9 @@ As confirmed by the verification report, Hooksmith is set up with the current ma
 
 - **LLD linker** is configured and working, providing faster link times and avoiding zld, which is deprecated and broken on Xcode 16.4+
 - **sccache** is active, improving rebuild performance by caching compilation results
-- **Developer mode** is enabled for Terminal only, reducing Gatekeeper overhead without disabling overall system protections
 - **split-debuginfo = "unpacked"** is configured for faster debug builds
 
-The setup is documented, reversible, and limited in scope to development environments, which matches Apple's intended use of developer mode.
+The setup is documented, reversible, and limited in scope to development environments. Gatekeeper stays on; this project only reads its status.
 
 ## 🔧 **CI/CD Integration Implemented**
 
@@ -150,9 +149,6 @@ The setup is documented, reversible, and limited in scope to development environ
    # Complete setup with all optimizations
    ./scripts/setup-default.sh
    
-   # macOS-specific optimizations
-   ./scripts/macos-optimize.sh
-   
    # Verify everything is working
    ./scripts/verify-ci-readiness.sh
    ```
@@ -171,7 +167,6 @@ The setup is documented, reversible, and limited in scope to development environ
 - **2-4x faster tests** with cargo-nextest
 
 ### **Security Benefits**
-- **Granular permissions** - Terminal-only scope
 - **System protection maintained** - Gatekeeper and SIP active
 - **Reversible changes** - All optimizations can be disabled
 - **Comprehensive documentation** - Clear security guidance
@@ -204,7 +199,6 @@ The setup is documented, reversible, and limited in scope to development environ
 - ✅ **cargo-nextest**: 2-4x faster tests
 
 ### **Security Compliance**
-- ✅ **Granular Permissions**: Terminal-only scope
 - ✅ **System Protection**: Gatekeeper and SIP maintained
 - ✅ **Reversible Changes**: All optimizations can be disabled
 - ✅ **Clear Documentation**: Comprehensive security guidance
@@ -244,7 +238,6 @@ The CI/CD integration is **complete and comprehensive**. Hooksmith now has:
 - **split-debuginfo** for faster debug builds
 
 ### **✅ Security Compliance**
-- **Granular permissions** model
 - **System protection** maintained
 - **Reversible changes** only
 - **Comprehensive documentation**
