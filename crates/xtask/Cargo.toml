@@ -74,7 +74,7 @@ regex.workspace = true
 futures-io.workspace = true
 
 # Additional dependencies for xtask
-itertools = "0.15"
+itertools = "0.16"
 rayon = "1.8"
 uuid.workspace = true
 
@@ -84,7 +84,7 @@ ratatui = { version = "0.30", features = ["crossterm"] }
 termcolor = "1.4"
 
 # File system traversal
-walkdir = "2.4"
+walkdir = "3.1"
 
 # System information
 num_cpus = "1.0"
