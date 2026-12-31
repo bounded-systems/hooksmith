@@ -11,5 +11,6 @@ jobs:
     with:
       security: true
       test: true
-      runtime: none
-      test-command: "cargo fmt --all --check && cargo check --workspace && cargo test --workspace"
+      runtime: node
+      # js/ has no lockfile and no .npmrc, so the JSR registry is named here.
+      test-command: "cargo fmt --all --check && cargo check --workspace && cargo test --workspace && cd js && npm install --omit=dev --ignore-scripts --@jsr:registry=https://npm.jsr.io && node test.mjs"
