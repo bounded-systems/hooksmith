@@ -1,4 +1,8 @@
 name: SLSA Release Build
+#
+# IT STOPS AT THE FIRST JOB TODAY. Hosted Macs are not used (Bobby, 2027-01-01), and this repo has no Mac runner of its
+# own. To release again: register our own Apple silicon Mac for this repo, used by this workflow only and never by a pull
+# request, then delete the `mac` job and `needs: mac`.
 
 on:
   push:
@@ -17,9 +21,21 @@ permissions:
   contents: read
 
 jobs:
+  mac:
+    name: a Mac runner of our own is needed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Stop
+        run: |
+          echo "::error::No release was made. The macOS build of hooksmith needs a Mac to build, hosted Macs are not used, and this repo has no Mac runner of its own. The top of release.yml says what to do."
+          exit 1
+
   # SLSA Level 3 compliant build
   slsa-build:
     name: SLSA Level 3 Build
+    needs: mac
     permissions:
       id-token: write   # For OIDC token generation
       contents: write   # For release uploads
@@ -197,10 +213,10 @@ jobs:
             os: ubuntu-latest
             archive-name: hooksmith-linux-aarch64
           - target: x86_64-apple-darwin
-            os: macos-latest
+            os: [self-hosted, macOS, ARM64]
             archive-name: hooksmith-macos-x86_64
           - target: aarch64-apple-darwin
-            os: macos-latest
+            os: [self-hosted, macOS, ARM64]
             archive-name: hooksmith-macos-aarch64
             
     runs-on: ${{ matrix.os }}
